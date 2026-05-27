@@ -1,0 +1,21 @@
+﻿docker : 
+MongoNetworkError: 
+connect ECONNREFUSED 
+127.0.0.1:27017
+At line:1 char:161
++ ... t-Sleep 15; docker 
+exec mongo mongosh --eval 
+"rs.initiate({ _id: 'ove 
+...
++                 ~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo        
+      : NotSpecified: (M  
+  ongoNetworkErr...127.   
+ 0.0.1:27017:String) [    
+], RemoteException
+    + FullyQualifiedError 
+   Id : NativeCommandErr  
+  or
+ 

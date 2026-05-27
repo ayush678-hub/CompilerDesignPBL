@@ -1,0 +1,24 @@
+﻿No recovery of doc versions needed.
+docker : *** Booting 
+runit daemon...
+At line:1 char:229
++ ... 
+.Status}}`t{{.Ports}}" ; 
+docker logs sharelatex 
+--tail 5 2>&1 | Out-F ...
++                         
+     ~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~
+    + CategoryInfo        
+      : NotSpecified: (*  
+  ** Booting runit daem   
+ on...:String) [], Rem    
+oteException
+    + FullyQualifiedError 
+   Id : NativeCommandErr  
+  or
+ 
+*** Runit started as PID 
+178
+Mar 29 19:42:14 45c07f13b52b cron[192]: (CRON) INFO (pidfile fd = 3)
+Mar 29 19:42:14 45c07f13b52b cron[192]: (CRON) INFO (Running @reboot jobs)

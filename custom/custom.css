@@ -1,0 +1,416 @@
+/* ============================================
+   TexFlow — Custom Theme Override
+   Replaces Overleaf's green palette with
+   a modern indigo + cyan gradient aesthetic
+   ============================================ */
+
+/* === Google Fonts Import === */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+/* === Root Color Palette Override === */
+:root {
+  /* Primary palette — Indigo + Cyan */
+  --green-10: #eef2ff !important;   /* indigo-50  */
+  --green-20: #c7d2fe !important;   /* indigo-200 */
+  --green-30: #a5b4fc !important;   /* indigo-300 */
+  --green-40: #818cf8 !important;   /* indigo-400 */
+  --green-50: #6366f1 !important;   /* indigo-500 */
+  --green-60: #4f46e5 !important;   /* indigo-600 */
+  --green-70: #4338ca !important;   /* indigo-700 */
+
+  /* Neutral palette — Cooler tones */
+  --neutral-90: #0f172a !important; /* slate-900 */
+  --neutral-80: #1e293b !important; /* slate-800 */
+  --neutral-70: #334155 !important; /* slate-700 */
+  --neutral-60: #475569 !important; /* slate-600 */
+  --neutral-50: #64748b !important; /* slate-500 */
+  --neutral-40: #94a3b8 !important; /* slate-400 */
+  --neutral-30: #cbd5e1 !important; /* slate-300 */
+  --neutral-20: #e2e8f0 !important; /* slate-200 */
+  --neutral-10: #f1f5f9 !important; /* slate-100 */
+
+  /* Blue accents — Cyan twist */
+  --blue-10: #ecfeff !important;
+  --blue-20: #a5f3fc !important;
+  --blue-30: #67e8f9 !important;
+  --blue-40: #22d3ee !important;
+  --blue-50: #06b6d4 !important;
+  --blue-60: #0891b2 !important;
+  --blue-70: #0e7490 !important;
+
+  /* Semantic overrides */
+  --bg-accent-01: var(--green-50) !important;
+  --bg-accent-02: var(--green-60) !important;
+  --bg-accent-03: var(--green-10) !important;
+  --link-web: var(--green-60) !important;
+  --link-web-hover: var(--green-70) !important;
+  --link-web-visited: var(--green-60) !important;
+
+  /* Dark mode semantic */
+  --bg-dark-primary: #0f172a !important;
+  --bg-dark-secondary: #1e293b !important;
+  --bg-dark-tertiary: #334155 !important;
+
+  /* Gradients */
+  --premium-gradient: linear-gradient(135deg, #6366f1 0%, #06b6d4 50%, #818cf8 100%) !important;
+  --premium-gradient-dark: linear-gradient(135deg, #a5b4fc 0%, #67e8f9 50%, #c7d2fe 100%) !important;
+
+  /* Custom TexFlow tokens */
+  --tf-gradient: linear-gradient(135deg, #6366f1, #06b6d4);
+  --tf-gradient-hover: linear-gradient(135deg, #4f46e5, #0891b2);
+  --tf-glow: 0 0 20px rgba(99, 102, 241, 0.3);
+  --tf-glow-cyan: 0 0 20px rgba(6, 182, 212, 0.3);
+  --navbar-brand-image-default-url: none !important;
+  --navbar-brand-image-redesign-url: none !important;
+  --navbar-brand-image-url: none !important;
+  --editor-header-logo-background: none !important;
+  --redesign-toolbar-logo-url: none !important;
+  --loading-screen-ol-logo-empty-url: none !important;
+  --loading-screen-ol-logo-full-url: none !important;
+  --footer-logo-url: none !important;
+}
+
+/* === Typography Override === */
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif !important;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  letter-spacing: -0.01em;
+}
+
+h1, h2, h3, h4, h5, h6,
+.heading {
+  font-family: 'Inter', sans-serif !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.025em;
+}
+
+code, pre, .cm-editor, .CodeMirror {
+  font-family: 'JetBrains Mono', 'DM Mono', monospace !important;
+}
+
+/* === Navbar Styling === */
+.navbar-default {
+  --navbar-bg: #0f172a !important;
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%) !important;
+  border-bottom: 1px solid rgba(99, 102, 241, 0.2) !important;
+  box-shadow: 0 1px 20px rgba(99, 102, 241, 0.1) !important;
+  backdrop-filter: blur(12px);
+}
+
+.navbar-default .navbar-brand .navbar-title {
+  color: #f1f5f9 !important;
+  font-weight: 700 !important;
+  font-size: 1.15rem !important;
+  letter-spacing: -0.02em;
+  background: linear-gradient(135deg, #a5b4fc, #67e8f9);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.navbar-default .navbar-brand .navbar-logo {
+  display: none !important;
+}
+
+/* Add TexFlow icon before brand */
+.navbar-default .navbar-brand::before {
+  content: '⟨T⟩';
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  background: linear-gradient(135deg, #6366f1, #06b6d4);
+  border-radius: 10px;
+  color: white;
+  font-weight: 800;
+  font-size: 16px;
+  margin-right: 10px;
+  flex-shrink: 0;
+  box-shadow: 0 2px 10px rgba(99, 102, 241, 0.4);
+}
+
+.navbar-brand {
+  background: transparent !important;
+}
+
+.navbar-default .navbar-brand .navbar-title span {
+  color: #eef2f8 !important;
+  font-weight: 800 !important;
+}
+
+.ide-redesign-toolbar-home-link .toolbar-ol-logo {
+  display: inline-flex !important;
+  width: 24px !important;
+  height: 24px !important;
+  border-radius: 8px !important;
+  background: linear-gradient(135deg, #6366f1, #06b6d4) !important;
+}
+
+.loading-screen-brand {
+  background: linear-gradient(135deg, #6366f1, #06b6d4) !important;
+  border-radius: 24px !important;
+  box-shadow: 0 12px 30px rgba(99, 102, 241, 0.2) !important;
+}
+
+.loading-screen-brand::after {
+  display: none !important;
+}
+
+.no-history-available::before,
+.no-file-selection-message::before,
+.no-file-selection::before,
+.multi-selection-ongoing::before {
+  background: none !important;
+}
+
+.navbar-default .navbar-nav > li > .nav-link,
+.navbar-default .navbar-nav > li > .dropdown-toggle {
+  color: #cbd5e1 !important;
+  border-color: #334155 !important;
+  font-weight: 500 !important;
+  transition: all 0.2s ease !important;
+}
+
+.navbar-default .navbar-nav > li > .nav-link:hover,
+.navbar-default .navbar-nav > li > .dropdown-toggle:hover {
+  color: #f1f5f9 !important;
+  background-color: rgba(99, 102, 241, 0.15) !important;
+  border-color: rgba(99, 102, 241, 0.4) !important;
+}
+
+.navbar-default .navbar-nav > li.primary > .nav-link {
+  color: #fff !important;
+  background: linear-gradient(135deg, #6366f1, #4f46e5) !important;
+  border-color: transparent !important;
+  box-shadow: 0 2px 10px rgba(99, 102, 241, 0.3);
+}
+
+.navbar-default .navbar-nav > li.primary > .nav-link:hover {
+  background: linear-gradient(135deg, #818cf8, #6366f1) !important;
+  box-shadow: 0 4px 15px rgba(99, 102, 241, 0.4);
+  transform: translateY(-1px);
+}
+
+/* === Buttons === */
+.btn-primary {
+  background: linear-gradient(135deg, #6366f1, #4f46e5) !important;
+  border-color: transparent !important;
+  color: #fff !important;
+  font-weight: 600 !important;
+  box-shadow: 0 2px 8px rgba(99, 102, 241, 0.3);
+  transition: all 0.25s ease !important;
+}
+
+.btn-primary:hover,
+.btn-primary:focus {
+  background: linear-gradient(135deg, #818cf8, #6366f1) !important;
+  box-shadow: 0 4px 15px rgba(99, 102, 241, 0.4) !important;
+  transform: translateY(-1px);
+}
+
+.btn-primary:active {
+  background: linear-gradient(135deg, #4f46e5, #4338ca) !important;
+  transform: translateY(0);
+}
+
+.btn-secondary {
+  background-color: #f1f5f9 !important;
+  border-color: #e2e8f0 !important;
+  color: #1e293b !important;
+  font-weight: 600 !important;
+  transition: all 0.2s ease !important;
+}
+
+.btn-secondary:hover {
+  background-color: #e2e8f0 !important;
+  border-color: #cbd5e1 !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+/* === Cards === */
+.card {
+  border: 1px solid #e2e8f0 !important;
+  border-radius: 16px !important;
+  box-shadow: 0 4px 24px rgba(15, 23, 42, 0.06), 0 1px 3px rgba(15, 23, 42, 0.04) !important;
+  overflow: hidden;
+}
+
+.card-body {
+  padding: 2rem !important;
+}
+
+/* === Content Areas === */
+.content.content-alt {
+  background: linear-gradient(180deg, #f1f5f9 0%, #e2e8f0 100%) !important;
+  min-height: 100vh;
+}
+
+/* === Launchpad / Welcome Page === */
+#main-content h1 {
+  font-size: 2rem !important;
+  font-weight: 800 !important;
+  background: linear-gradient(135deg, #1e293b, #334155);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+#main-content h2 {
+  font-size: 1.25rem !important;
+  font-weight: 600 !important;
+  color: #334155 !important;
+}
+
+/* Hide Overleaf O logo on launchpad */
+#main-content img[src*="overleaf-o"] {
+  display: none !important;
+}
+
+/* Add custom logo glow on launchpad */
+#main-content .text-center p:has(img[src*="overleaf-o"])::after {
+  content: '⟨T⟩';
+  display: block;
+  width: 80px;
+  height: 80px;
+  margin: 1rem auto;
+  background: linear-gradient(135deg, #6366f1, #06b6d4);
+  border-radius: 20px;
+  color: white;
+  font-weight: 800;
+  font-size: 36px;
+  line-height: 80px;
+  text-align: center;
+  box-shadow: 0 8px 32px rgba(99, 102, 241, 0.35);
+}
+
+/* === Forms === */
+.form-control {
+  border: 1.5px solid #cbd5e1 !important;
+  border-radius: 10px !important;
+  padding: 0.65rem 0.9rem !important;
+  font-size: 0.95rem !important;
+  transition: all 0.2s ease !important;
+  background-color: #fff !important;
+}
+
+.form-control:focus {
+  border-color: #6366f1 !important;
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15) !important;
+  outline: none !important;
+}
+
+.form-label {
+  font-weight: 600 !important;
+  color: #334155 !important;
+  font-size: 0.875rem !important;
+}
+
+/* === Dropdown Menus === */
+.dropdown-menu {
+  border: 1px solid #e2e8f0 !important;
+  border-radius: 12px !important;
+  box-shadow: 0 10px 40px rgba(15, 23, 42, 0.12), 0 4px 12px rgba(15, 23, 42, 0.06) !important;
+  padding: 0.5rem !important;
+  backdrop-filter: blur(8px);
+}
+
+.dropdown-item {
+  border-radius: 8px !important;
+  padding: 0.5rem 0.75rem !important;
+  font-weight: 500 !important;
+  transition: all 0.15s ease !important;
+}
+
+.dropdown-item:hover,
+.dropdown-item:focus {
+  background-color: #eef2ff !important;
+  color: #4f46e5 !important;
+}
+
+/* === Project List / Dashboard === */
+.project-list-sidebar-react {
+  background: linear-gradient(180deg, #0f172a, #1e293b) !important;
+}
+
+.project-list-sidebar-react a,
+.project-list-sidebar-react button {
+  color: #cbd5e1 !important;
+}
+
+.project-list-sidebar-react a:hover,
+.project-list-sidebar-react button:hover {
+  color: #a5b4fc !important;
+  background-color: rgba(99, 102, 241, 0.1) !important;
+}
+
+/* === Editor Toolbar === */
+.toolbar-header {
+  background: #0f172a !important;
+  border-bottom: 1px solid rgba(99, 102, 241, 0.15) !important;
+}
+
+/* === Selection & Highlights === */
+::selection {
+  background: rgba(99, 102, 241, 0.25);
+  color: inherit;
+}
+
+/* === Scrollbar Styling === */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #94a3b8;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #64748b;
+}
+
+/* === Notifications === */
+.notification-type-error {
+  border-left: 4px solid #ef4444 !important;
+}
+
+.notification-type-success {
+  border-left: 4px solid #6366f1 !important;
+}
+
+/* === Loading Spinner === */
+.spinner-border {
+  color: #6366f1 !important;
+}
+
+/* === Focus states — accessibility */
+*:focus-visible {
+  outline: 2px solid #6366f1 !important;
+  outline-offset: 2px;
+}
+
+/* === Smooth transitions across the board === */
+a, button, .btn, .form-control, .card, .dropdown-item {
+  transition: all 0.2s ease !important;
+}
+
+/* === Footer === */
+footer, .fat-footer {
+  background: #0f172a !important;
+  color: #94a3b8 !important;
+}
+
+footer a, .fat-footer a {
+  color: #a5b4fc !important;
+}
+
+footer a:hover, .fat-footer a:hover {
+  color: #c7d2fe !important;
+}

@@ -1,0 +1,28 @@
+﻿Mar 29 19:52:20 5f1012a27705 cron[192]: (CRON) INFO (pidfile fd = 3)
+Mar 29 19:52:20 5f1012a27705 cron[192]: (CRON) INFO (Running @reboot jobs)
+docker : *** Booting 
+runit daemon...
+At line:1 char:161
++ ... "User"); 
+Start-Sleep 25; docker 
+logs sharelatex --tail 5 
+2>&1 | Out-F ...
++                         
+     ~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~
+    + CategoryInfo        
+      : NotSpecified: (*  
+  ** Booting runit daem   
+ on...:String) [], Rem    
+oteException
+    + FullyQualifiedError 
+   Id : NativeCommandErr  
+  or
+ 
+*** Runit started as PID 
+178
+2026/03/29 19:52:20 
+[warn] 189#189: duplicate 
+MIME type "text/html" in /
+etc/nginx/vhost-extras/ove
+rleaf/custom.conf:4
